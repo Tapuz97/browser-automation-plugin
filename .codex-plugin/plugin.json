@@ -1,0 +1,22 @@
+{
+  "name": "browser-automation",
+  "version": "0.1.0",
+  "description": "Automate Chrome with the Playwright CLI and MCP server to test user flows, capture screenshots, and diagnose browser errors.",
+  "author": {
+    "name": "OpenAI and Microsoft"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Browser Automation",
+    "shortDescription": "Test Chrome with Playwright",
+    "longDescription": "Automate Chrome with the Playwright CLI and MCP server to test user flows, capture screenshots, and diagnose browser errors.",
+    "developerName": "OpenAI and Microsoft",
+    "category": "Developer Tools",
+    "defaultPrompt": [
+      "Check this page for browser errors and failed requests.",
+      "Capture desktop and mobile screenshots of my local app.",
+      "Test the navigation flow and report any broken links."
+    ]
+  },
+  "mcpServers": "./mcp.json"
+}

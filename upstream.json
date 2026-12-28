@@ -1,0 +1,24 @@
+{
+  "skills": {
+    "playwright": {
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "license": "cefe596afef12e19a8e5e923f1a04c7da3188760",
+      "tree": "4e4a77443c397e21954d061060b01aa2cf7db94695e0619a11d6e11a10045440"
+    }
+  },
+  "npm": {
+    "@playwright/mcp": {
+      "version": "0.0.88",
+      "repository": "microsoft/playwright-mcp",
+      "license": "Apache-2.0",
+      "integrity": "sha512-NvUihuqaANa3zfMz3wS5NmbqfgH+ZPEYOkdydz6fIeQaKXgzIZrxEE9tSjUl3JPeuLVwbo0s5LLPWPEDGjz3qQ=="
+    },
+    "@playwright/cli": {
+      "version": "0.1.27",
+      "repository": "microsoft/playwright-cli",
+      "license": "Apache-2.0",
+      "integrity": "sha512-DME+yOl1kdojXje+0sOSUUNaH+/tcRD2mfOCpvS1S0vgRf+UMuq4u8phMCUUNLcfEk/S1e+Ho47S8y4OUgFm5Q=="
+    }
+  }
+}
