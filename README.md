@@ -19,3 +19,7 @@ Try asking “Open my local app, capture a desktop and mobile screenshot, and re
     bash -n skills/playwright/scripts/playwright_cli.sh
 
 These checks validate the package without installing the plugin or launching a browser. See [attribution](ATTRIBUTION.md), the [Apache 2.0 license](skills/playwright/LICENSE.txt) and [Microsoft notice](skills/playwright/NOTICE.txt).
+
+## Update verification
+
+Every daily or manual main-branch refresh verifies npm archives against their SHA-512 metadata, checks the plugin files and asks each MCP server for its available tools. The runtime check runs on a disposable runner without write permission or persisted checkout credentials. A separate job regenerates any proposed changes and pushes to main only when the resulting Git tree matches the tested tree. When dependencies are current, the publish job is skipped. Inspect the refresh run in Actions if a license, upstream format or runtime changes.

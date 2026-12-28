@@ -4,30 +4,62 @@ on:
   schedule:
     - cron: '23 4 * * *'
 permissions:
-  contents: write
+  contents: read
 concurrency: creator-updates
 jobs:
-  refresh:
+  verify:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
+    outputs:
+      tree: ${{ steps.proposal.outputs.tree }}
+      changed: ${{ steps.proposal.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - run: python -m pip install PyYAML==6.0.3
-      - name: Fetch approved repositories and registry metadata
+      - name: Resolve creator versions
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/sync.py
-      - name: Validate without running downloaded scripts
+      - name: Validate package and prepare proposed tree
+        id: proposal
         run: |
           python scripts/check.py
-          bash -n skills/playwright/scripts/playwright_cli.sh
-      - name: Publish checked changes
+          find skills -name '*.sh' -print0 | xargs -0 -r -n 1 bash -n
+          git add -- skills mcp.json plugin.json .codex-plugin/plugin.json upstream.json
+          echo "tree=$(git write-tree)" >> "$GITHUB_OUTPUT"
+          if ! git diff --cached --quiet; then echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Check remote assets and npm archive integrity
+        run: python scripts/verify_resources.py || (sleep 15 && python scripts/verify_resources.py)
+      - name: Start pinned tools and verify discovery
+        timeout-minutes: 5
+        run: python scripts/smoke.py
+  publish:
+    needs: verify
+    if: needs.verify.outputs.changed == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild the proposal in a clean job
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/sync.py
+      - name: Publish only the exact verified tree to main
+        env:
+          EXPECTED: ${{ needs.verify.outputs.tree }}
         run: |
-          git add -- skills/playwright plugin.json .codex-plugin/plugin.json mcp.json upstream.json
-          git diff --cached --quiet && exit 0
+          git add -- skills mcp.json plugin.json .codex-plugin/plugin.json upstream.json
+          test "$(git write-tree)" = "$EXPECTED"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Refresh creator releases"
+          git commit -m "Refresh verified creator releases"
           git push origin HEAD:main
           test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)"
