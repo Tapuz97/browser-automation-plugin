@@ -27,7 +27,7 @@ node --version
 npm --version
 
 # If missing, install Node.js/npm, then:
-npm install -g @playwright/cli@latest
+npm install -g @playwright/cli@0.1.27
 playwright-cli --help
 ```
 
@@ -36,12 +36,10 @@ Once `npx` is present, proceed with the wrapper script. A global install of `pla
 ## Skill path (set once)
 
 ```bash
-export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 # Adapted for plugin-relative lookup. Set PLAYWRIGHT_SKILL_DIR to this skill directory.
 export PWCLI="${PLAYWRIGHT_SKILL_DIR:?Set to the directory containing the installed Playwright SKILL.md}/scripts/playwright_cli.sh"
 ```
 
-User-scoped skills install under `$CODEX_HOME/skills` (default: `~/.codex/skills`).
 
 ## Quick start
 
@@ -59,7 +57,7 @@ Use the wrapper script:
 If the user prefers a global install, this is also valid:
 
 ```bash
-npm install -g @playwright/cli@latest
+npm install -g @playwright/cli@0.1.27
 playwright-cli --help
 ```
 

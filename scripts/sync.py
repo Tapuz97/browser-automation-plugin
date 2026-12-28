@@ -99,6 +99,9 @@ def adapt(files, cli):
         if path.endswith('.md') and b'$CODEX_HOME/skills/playwright' in files[path]:
             replace(path,'$CODEX_HOME/skills/playwright','${PLAYWRIGHT_SKILL_DIR:?Set to the directory containing the installed Playwright SKILL.md}')
             replace(path,'export PWCLI=', '# Adapted for plugin-relative lookup. Set PLAYWRIGHT_SKILL_DIR to this skill directory.\nexport PWCLI=')
+            portable = files[path].decode().splitlines()
+            portable = [line for line in portable if not line.startswith(('export CODEX_HOME=', 'User-scoped skills install under '))]
+            files[path] = ('\n'.join(portable).replace('@playwright/cli@latest', '@playwright/cli@'+cli)+'\n').encode()
     replace('SKILL.md','# Playwright CLI Skill',f'''# Playwright CLI Skill
 
 10x-development packaging change. Resolve the skill directory from this SKILL.md and set PLAYWRIGHT_SKILL_DIR to that absolute path before using the wrapper. On Windows without Bash use `npx --yes --package @playwright/cli@{cli} playwright-cli` with the same arguments. Use the packaged Playwright MCP for browser tasks when appropriate.''')
@@ -135,6 +138,8 @@ def main():
         major, minor, patch = version(data['version'])
         data['version'] = f'{major}.{minor}.{patch+1}'
         save(path, data)
+    from hosts import verify
+    verify(write=True)
     save(LOCK, updated)
     print('Updated Browser Automation', data['version'])
 

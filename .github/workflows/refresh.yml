@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: python -m pip install PyYAML==6.0.3
+      - run: python -m pip install PyYAML==6.0.3 jsonschema==4.25.1
       - name: Resolve creator versions
         env:
           GH_TOKEN: ${{ github.token }}
@@ -30,8 +30,9 @@ jobs:
         id: proposal
         run: |
           python scripts/check.py
+          python scripts/check_portable.py
           find skills -name '*.sh' -print0 | xargs -0 -r -n 1 bash -n
-          git add -- skills mcp.json plugin.json .codex-plugin/plugin.json upstream.json
+          git add -- .claude-plugin/plugin.json .cursor-plugin/plugin.json gemini-extension.json .mcp.json skills mcp.json plugin.json .codex-plugin/plugin.json upstream.json
           echo "tree=$(git write-tree)" >> "$GITHUB_OUTPUT"
           if ! git diff --cached --quiet; then echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
       - name: Check remote assets and npm archive integrity
@@ -56,7 +57,7 @@ jobs:
         env:
           EXPECTED: ${{ needs.verify.outputs.tree }}
         run: |
-          git add -- skills mcp.json plugin.json .codex-plugin/plugin.json upstream.json
+          git add -- .claude-plugin/plugin.json .cursor-plugin/plugin.json gemini-extension.json .mcp.json skills mcp.json plugin.json .codex-plugin/plugin.json upstream.json
           test "$(git write-tree)" = "$EXPECTED"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

@@ -48,3 +48,6 @@ assert b'\r' not in wrapper
 cli = '@playwright/cli@'+lock['npm']['@playwright/cli']['version']
 assert cli.encode() in wrapper and cli in body
 print('Browser Automation', manifest['version'], 'passed')
+
+from hosts import verify
+verify()

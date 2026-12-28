@@ -23,3 +23,19 @@ These checks validate the package without installing the plugin or launching a b
 ## Update verification
 
 Every daily or manual main-branch refresh verifies npm archives against their SHA-512 metadata, checks the plugin files and asks each MCP server for its available tools. The runtime check runs on a disposable runner without write permission or persisted checkout credentials. A separate job regenerates any proposed changes and pushes to main only when the resulting Git tree matches the tested tree. When dependencies are current, the publish job is skipped. Inspect the refresh run in Actions if a license, upstream format or runtime changes.
+
+## Supported clients
+
+This repository shares one skills directory and MCP configuration across clients.
+
+| Client | Entry point |
+| --- | --- |
+| Codex and ChatGPT desktop with local plugins | [10x-development](https://github.com/Tapuz97/10x-development) or the portable Agent Plugins 1.0 files |
+| Claude Code | The same marketplace, or load the checkout with `claude --plugin-dir .` |
+| GitHub Copilot CLI | Load the checkout with `copilot --plugin-dir .` |
+| Cursor | Import this repository as a plugin in a client that supports custom plugins |
+| Gemini CLI | Install the repository as an extension with `gemini extensions install https://github.com/Tapuz97/browser-automation-plugin` |
+
+The MCP processes run locally. ChatGPT web and mobile cannot launch these commands. A hosted integration would need separate deployment and authentication. This repository does not publish a directory listing or transmit your local configuration.
+
+After editing the portable files, regenerate host metadata with `python scripts/hosts.py --write`. CI checks the generated files and the published Agent Plugins schemas. Both the scheduled updater and manual refresh propagate new versions and MCP pins to all supported manifests.

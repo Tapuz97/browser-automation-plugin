@@ -3,13 +3,11 @@
 Use the wrapper script unless the CLI is already installed globally:
 
 ```bash
-export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 # Adapted for plugin-relative lookup. Set PLAYWRIGHT_SKILL_DIR to this skill directory.
 export PWCLI="${PLAYWRIGHT_SKILL_DIR:?Set to the directory containing the installed Playwright SKILL.md}/scripts/playwright_cli.sh"
 "$PWCLI" --help
 ```
 
-User-scoped skills install under `$CODEX_HOME/skills` (default: `~/.codex/skills`).
 
 Optional convenience alias:
 
