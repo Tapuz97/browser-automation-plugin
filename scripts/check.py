@@ -29,7 +29,7 @@ assert legacy['skills'] == './skills/' and legacy['mcpServers'] == './mcp.json'
 mcp = read(Path('mcp.json'))['mcpServers']
 mcp_version = lock['npm']['@playwright/mcp']['version']
 assert mcp == {'playwright': {'type': 'stdio', 'command': 'npx',
-    'args':['-y', '@playwright/mcp@'+mcp_version, '--headless', '--browser=chrome']}}
+    'args':['-y', '@playwright/mcp@'+mcp_version, '--headless', '--browser=chrome', '--isolated']}}
 
 pw = Path('skills/playwright')
 assert list(Path('skills').iterdir()) == [pw]

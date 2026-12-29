@@ -40,6 +40,9 @@ jobs:
       - name: Start pinned tools and verify discovery
         timeout-minutes: 5
         run: python scripts/smoke.py
+      - name: Test two concurrent Chrome sessions on loopback
+        timeout-minutes: 3
+        run: python scripts/test_browser.py
   publish:
     needs: verify
     if: needs.verify.outputs.changed == 'yes'

@@ -1,7 +1,7 @@
 {
   "name": "browser-automation",
   "description": "Automate Chrome with the Playwright CLI and MCP server to test user flows, capture screenshots, and diagnose browser errors.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "mcpServers": {
     "playwright": {
       "command": "npx",
@@ -9,7 +9,8 @@
         "-y",
         "@playwright/mcp@0.0.88",
         "--headless",
-        "--browser=chrome"
+        "--browser=chrome",
+        "--isolated"
       ]
     }
   }

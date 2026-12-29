@@ -4,7 +4,7 @@ Browser Automation combines [OpenAI’s Playwright skill](https://github.com/ope
 
 ## Use the plugin
 
-Install **Browser Automation** from the marketplace. The plugin requires Node.js with npm and npx, plus Google Chrome. The MCP server launches Chrome headlessly. The first run needs network access to download the pinned packages. If you already configured a separate Playwright server, choose one configuration to avoid duplicate tools.
+Install **Browser Automation** from the marketplace. The plugin requires Node.js with npm and npx, plus Google Chrome. Each MCP session launches headless Chrome with an isolated in-memory profile. Concurrent clients can share a project directory. Cookies and logins expire when the session closes. Existing Chrome profiles stay untouched. The first run needs network access to download the pinned packages. If you already configured a separate Playwright server, choose one configuration to avoid duplicate tools.
 
 Try asking “Open my local app, capture a desktop and mobile screenshot, and report failed requests.” The CLI wrapper needs Bash. The [skill](skills/playwright/SKILL.md) also provides a Windows command for systems without Bash.
 

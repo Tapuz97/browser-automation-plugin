@@ -11,3 +11,6 @@ jobs:
       - run: python scripts/check.py
       - run: python scripts/check_portable.py
       - run: bash -n skills/playwright/scripts/playwright_cli.sh
+      - name: Test two concurrent Chrome sessions on loopback
+        timeout-minutes: 3
+        run: python scripts/test_browser.py
